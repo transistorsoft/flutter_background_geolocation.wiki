@@ -8,15 +8,15 @@ The plugin has two states:  **moving** & **stationary**.  The plugin *automatica
 
 The plugin can manually be toggled between states by using the method `#changePace`.  This method accepts a `boolean`, where `true` will change state -> **moving** and `false` -> **stationary**.
 
-```Javascript
-bgGeo.changePace(true, function() {
-  console.log('- plugin is now tracking');
+```dart
+bg.BackgroundGeolocation.changePace(true).then((bool isMoving) {
+  print('- BackgroundGeolocation is now in the tracking (moving) state');
 });
 .
 .
 .
-bgGeo.changePace(false, function() {
-  console.log('- plugin is in stationary state');
+bg.BackgroundGeolocation.changePace(false).then((bool isMoving) {
+  print('- plugin is in the stationary state');
 });
 ```
 
@@ -59,9 +59,9 @@ Since your app is completely awake in the background with `preventSuspend`, the 
 
 While in the `#preventSuspend` mode in the **stationary** state, the plugin is able to fire a `heartbeat` event periodically (`#heartbeatInterval`).  The `heartbeat` event will fire your Javascript callback:
 
-```Javascript
-bgGeo.on('heartbeat', function(params) {
-  console.log('- heartbeat event received');
+```dart
+bg.BackgroundGeolocation.onHeartbeat((bg.HeartbeatEvent event) {
+  print('- heartbeat event received: $event');
 });
 ```
 
@@ -94,9 +94,9 @@ In the stationary-state, Android is constantly listening to the `ActivityRecogni
 
 While in the **stationary** state, since Android does not *completely* suspend apps in the background, the plugin is able to fire a `heartbeat` event periodically (`#heartbeatInterval`).  The `heartbeat` event is implemented  using the Android `AlarmManager` mechanism and is **guaranteed** to fire your Javascript callback:
 
-```Javascript
-bgGeo.on('heartbeat', function(params) {
-  console.log('- heartbeat event received');
+```dart
+bg.BackgroundGeolocation.onHeartbeat((bg.HeartbeatEvent event) {
+  print('- heartbeat event received');
 });
 ```
 
