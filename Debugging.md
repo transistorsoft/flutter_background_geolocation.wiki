@@ -38,9 +38,11 @@ Use the config [`logLevel`](../tree/master/docs/#param-integer-loglevel-5) to ad
 |`4`|`LOG_LEVEL_DEBUG`|
 |`5`|`LOG_LEVEL_VERBOSE`|
 
-```Javascript
-bgGeo.setConfig({logLevel: bgGeo.LOG_LEVEL_VERBOSE, function() {
-    console.log("Changed logLevel success");
+```dart
+bg.BackgroundGeolocation.setConfig(bg.Config(
+  logLevel: bg.Config.LOG_LEVEL_VERBOSE
+)).then((bg.State state) {
+  print("Changed logLevel success");
 });
 ```
 
@@ -50,9 +52,9 @@ By default, the plugin stores **three days** worth of logs to its database.  You
 
 ## Fetching the logs
 Use the method [`getLog`](../tree/master/docs/#getlogcallbackfn) to retrieve the current contents of the log from the database as a single `String`.  **Warning:** The log can be very large, several megabytes.
-```Javascript
-bgGeo.getLog(function(log) {
-  console.log(log);
+```dart
+bg.BackgroundGeolocation.getLog().then((String log) {
+  print(log);
 });
 ```
 
@@ -160,6 +162,6 @@ The Activity Recognition System will sample the device's current activity as con
 - Activity received: still, confidence: 100
 ```
 
-- When the plugin receives on of the "moving" activities (e.g.: ```"on_foot", "in_vehicle"```) location-updates will be initiated.
+- When the plugin receives on of the "moving" activities (e.g.: `"on_foot", "in_vehicle"`) location-updates will be initiated.
 
-- You can easily simulate the ```on_foot``` state by shaking the device vigorously until the next ```#activityRecognitionInterval``` ticks over).  You'll hear the sound "doodly-doo" when location-updates are initiated.
+- You can easily simulate the `on_foot` state by shaking the device vigorously until the next `#activityRecognitionInterval` ticks over).  You'll hear the sound "doodly-doo" when location-updates are initiated.
