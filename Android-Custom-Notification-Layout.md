@@ -28,6 +28,16 @@ When BackgroundGeolocation renders your custom notification layout, it will be q
 | `notificationSmallIcon`       | `notification.smallIcon`                |
 | `notificationLargeIcon`       | `notification.largeIcon`                |
 
+```typescript
+BackgroundGeolocation.ready({
+  notification: {
+    layout: "my_notification_layout",  // <-- custom layout xml file
+    title: "The Notification Title", 
+    text: "The Notification Text",     
+    smallIcon: "mipmap/my_small_icon", // <-- defaults to app icon
+    largeIcon: "mipmap/my_large_icon"
+});
+
 #### Layout Customization
 
 As a starting-point for your custom layout, copy the following content into your new file:
