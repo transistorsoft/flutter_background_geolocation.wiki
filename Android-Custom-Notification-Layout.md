@@ -41,7 +41,7 @@ BackgroundGeolocation.ready({
 
 #### Custom `<TextView />` Elements
 
-You can render your own custom `<TextView />` elements and render data into them using the `notification.strings` parameter.
+You can declare your own custom `<TextView />` elements and render data into them using the `notification.strings` parameter.
 
 ```xml
 <TextView
