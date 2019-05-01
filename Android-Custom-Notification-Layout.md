@@ -2,7 +2,7 @@ The BackgroundGeolocation Android SDK runs as a foreground-service, which requir
 
 ![](https://dl.dropbox.com/s/bq4d43jnce8nitf/android-custom-layout-screenshot.png?dl=1)
 
-### Step 1 &mdash; Create the file:
+### Step 1 &mdash; Create a custom layout file:
 
 Open your application in Android Studio.  Select *File->New->XML->Layout XML file*:
 ![](https://dl.dropbox.com/s/hjjivthl7lsfoq4/android-create-custom-layout-step1.png?dl=1)
