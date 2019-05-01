@@ -1,13 +1,17 @@
-### Step 1
+### Step 1 &mdash; Create the file:
+
+Open your application in Android Studio.  Select *File->New->XML->Layout XML file*:
 ![](https://dl.dropbox.com/s/hjjivthl7lsfoq4/android-create-custom-layout-step1.png?dl=1)
 
-### Step 2
 Enter any *layout name*.  Your file will be created in the folder `app/res/layouts`:
 ![](https://dl.dropbox.com/s/wap8mf2g2kqnecx/android-create-custom-layout-step2.png?dl=1)
 
-### Step 3
+### Step 2 &mdash; Edit your layout:
+
+Even if you have no experience with Android Layouts, it doesn't take much to figure out the basics.  You'll mostly be adding `<TextView />`, `<ImageView />` and `<Button />` elements.  The key thing to be aware of is the `android:id` of these elements and how these are referenced from `BackgroundGeolocation.notification` configuration.
 
 As a starting-point for your custom layout, copy the following content into your new file:
+
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -84,3 +88,35 @@ As a starting-point for your custom layout, copy the following content into your
 </LinearLayout>
 ```
 ![](https://dl.dropbox.com/s/k2l0oaqk86axfgu/android-custom-layout-elements.png?dl=1)
+
+### Step 3 &mdash; Using your custom layout:
+
+```typescript
+BackgroundGeolocation.ready({
+  notification: {
+    title: 'The title',
+    text: 'The text',
+    layout: 'notification_layout',
+    actions: [
+      'notificationButtonFoo',  // <-- register button click-listeners
+      'notificationButtonBar'
+    ],
+    strings: {
+      'myCustomTextBox1': 'custom TextBox element'
+    }
+  }
+});
+
+// Listen to custom notification button clicks (notification.actions)
+BackgroundGeolocation.onNotificationAction((buttonId) => {
+  console.log('[onNotificationAction] - ', buttonId);
+  switch(buttonId) {
+    case 'notificationButtonFoo':
+      // Handle button click on [Foo]
+      break;
+    case 'notificationButtonBar':
+      // Handle button click on [Bar]
+      break;
+  }
+});
+```
