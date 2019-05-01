@@ -39,6 +39,31 @@ BackgroundGeolocation.ready({
 });
 ```
 
+#### Custom `<TextView />` Elements
+
+You can render your own custom `<TextView />` elements and render data into them using the `notification.strings` parameter.
+
+```xml
+<TextView
+    android:id="@+id/myCustomElement"  // <-- The android:id
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="notificationTitle" />
+```
+
+You can provide data to your custom elements using the `notification.strings` configuration parameter:
+
+```typescript
+BackgroundGeolocation.ready({
+  notification: {
+    strings: {
+      myCustomElement: "My Custom Element Text"
+    }
+  }
+});
+```
+
+
 #### Layout Customization
 
 As a starting-point for your custom layout, copy the following content into your new file:
