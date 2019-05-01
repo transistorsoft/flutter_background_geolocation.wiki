@@ -10,12 +10,19 @@ Enter any *layout name*.  Your file will be created in the folder `app/res/layou
 
 Even if you have no experience with Android Layouts, it doesn't take much to figure out the basics.  You'll mostly be adding `<TextView />`, `<ImageView />` and `<Button />` elements.  The key thing to be aware of is the `android:id` of these elements and how these are referenced from `BackgroundGeolocation.notification` configuration:  your `android:id` **must** be prefixed with the word `notification` (eg: `notificationText`).  There is one exception: `applicationName`, which the plugin will automatically render your Android application name.
 
-| Notification parameter  | Layout element `android:id`   |
-|-------------------------|-------------------------------|
-| `notification.title`    | `notificationTitle`           |
-| `notification.title`    | `notificationTitle`           |
-| `notification.title`    | `notificationTitle`           |
+#### Layout Special Elements
 
+When BackgroundGeolocation renders your custom notification layout, it will be querying for the following elements addressed by their `android:id`.  When found, their content will be updated from the corresponding "Data-source":
+
+| Layout element `android:id`   | Data-source                             |
+|-------------------------------|-----------------------------------------|
+| `applicationName`             | Application name from `AndroidManifest` |
+| `notificationTitle`           | `notification.title`                    |
+| `notificationText`            | `notification.text`                     | 
+| `notificationSmallIcon`       | `notification.smallIcon`                |
+| `notificationLargeIcon`       | `notification.largeIcon`                |
+
+#### Layout Custo
 
 As a starting-point for your custom layout, copy the following content into your new file:
 
