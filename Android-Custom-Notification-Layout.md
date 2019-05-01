@@ -98,9 +98,9 @@ BackgroundGeolocation.onNotificationAction((buttonId) => {
       break;
   }
 });
+```
 
-
-#### Layout Customization
+#### Sample Layout
 
 As a starting-point for your custom layout, copy the following content into your new file:
 
