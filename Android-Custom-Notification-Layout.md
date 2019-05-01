@@ -63,6 +63,42 @@ BackgroundGeolocation.ready({
 });
 ```
 
+#### Custom `<Button />` Elements:
+
+You can declare your own custom `<TextView />` elements and render data into them using the `notification.strings` parameter.
+
+```xml
+<Button
+    android:id="@+id/notificationButtonFoo" // <-- notificationButtonFoo
+    style="@style/Widget.AppCompat.Button.Small"
+    android:layout_width="60dp"
+    android:layout_height="40dp"
+    android:text="Foo" />
+```
+
+Register listeners for your button using `notification.actions`:
+
+```typescript
+BackgroundGeolocation.ready({
+  notification: {
+    actions: [  // <-- register button listeners
+      'notificationButtonFoo',
+      'notificationButtonBar'
+    ]
+  }
+});
+
+// Listen to custom button clicks:
+BackgroundGeolocation.onNotificationAction((buttonId) => {
+  console.log('[onNotificationAction] - ', buttonId);
+  switch(buttonId) {
+    case 'notificationButtonFoo':
+      break;
+    case 'notificationButtonBar':
+      break;
+  }
+});
+
 
 #### Layout Customization
 
