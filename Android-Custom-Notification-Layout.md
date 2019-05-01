@@ -16,13 +16,13 @@ When BackgroundGeolocation renders your custom notification layout, it will be q
 
 | Layout element `android:id`   | Data-source                             |
 |-------------------------------|-----------------------------------------|
-| `applicationName`             | Application name from `AndroidManifest` |
+| `applicationName`             | *Application name* from `AndroidManifest` |
 | `notificationTitle`           | `notification.title`                    |
 | `notificationText`            | `notification.text`                     | 
 | `notificationSmallIcon`       | `notification.smallIcon`                |
 | `notificationLargeIcon`       | `notification.largeIcon`                |
 
-#### Layout Custo
+#### Layout Customization
 
 As a starting-point for your custom layout, copy the following content into your new file:
 
