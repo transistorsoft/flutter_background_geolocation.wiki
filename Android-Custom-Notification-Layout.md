@@ -37,6 +37,7 @@ BackgroundGeolocation.ready({
     smallIcon: "mipmap/my_small_icon", // <-- defaults to app icon
     largeIcon: "mipmap/my_large_icon"
 });
+```
 
 #### Layout Customization
 
