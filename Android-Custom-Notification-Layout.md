@@ -45,7 +45,7 @@ You can declare your own custom `<TextView />` elements and render data into the
 
 ```xml
 <TextView
-    android:id="@+id/myCustomElement"  // <-- The android:id
+    android:id="@+id/myCustomElement"  // <-- myCustomElement
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:text="notificationTitle" />
