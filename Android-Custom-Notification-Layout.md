@@ -1,3 +1,7 @@
+The BackgroundGeolocation Android SDK runs as a foreground-service, which requires a persistent notification.  If the default notification doesn't suit your needs (eg: you want to add custom buttons), you can design your own notification layout:
+
+![](https://dl.dropbox.com/s/bq4d43jnce8nitf/android-custom-layout-screenshot.png?dl=1)
+
 ### Step 1 &mdash; Create the file:
 
 Open your application in Android Studio.  Select *File->New->XML->Layout XML file*:
