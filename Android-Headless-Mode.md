@@ -142,6 +142,8 @@ void main() {
 }
 ```
 
+----------------------------------------------------------------------------------
+
 ### :warning: Warning:
 - You **cannot** register more than **one** headless-task.
 - You **cannot** reference your UI within your headless-task.  There is no UI.
@@ -158,6 +160,7 @@ void myHeadlessTask(HeadlessEvent headlessEvent) async {
   print('$event');
 }
 ```
+----------------------------------------------------------------------------------
 
 ## Step 3:  `enableHeadless: true`
 
