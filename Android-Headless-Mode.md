@@ -69,7 +69,7 @@ Now edit `AndroidManifest.xml` and provide a reference to your custom `Applicati
         ...
 ```
 
-## Step 2:  `BackgroundGeolocation.registerHeadlessTask`
+## Step 2:  `registerHeadlessTask`
 
 Open your **`main.dart`** file.  Create a global function to receive headless events:
 
