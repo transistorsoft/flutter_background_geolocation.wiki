@@ -76,6 +76,7 @@ Open your **`main.dart`** file.  Create a global function to receive headless ev
 :warning: This step **must** occur within `main.dart`.  Do not attempt to create the headless-task in your Application component.
 
 📂 `main.dart`
+
 ```dart
 import 'package:flutter_background_geolocation/flutter_background_geolocation.dart' as bg;
 void headlessTask(bg.HeadlessEvent headlessEvent) async {
