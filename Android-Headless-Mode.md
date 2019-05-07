@@ -12,28 +12,7 @@ If you intend to use the SDK's Android *Headless* mechanism, you must perform th
 
 Create either `Application.kt` or `Application.java` in the same directory as `MainActivity`.
 
-- For `Application.kt`, use the following:
-
-```java
-package your.app.name;
-
-import io.flutter.app.FlutterApplication;
-import io.flutter.plugin.common.PluginRegistry;
-import io.flutter.plugins.GeneratedPluginRegistrant;
-
-import com.transistorsoft.flutter.backgroundgeolocation.FLTBackgroundGeolocationPlugin;
-
-class Application : FlutterApplication(), PluginRegistry.PluginRegistrantCallback {
-  override fun onCreate() {
-    super.onCreate();
-    FLTBackgroundGeolocationPlugin.setPluginRegistrant(this);
-  }
-
-  override fun registerWith(registry: PluginRegistry) {
-    GeneratedPluginRegistrant.registerWith(registry);
-  }
-}
-```
+:warning: Replace `package your.app.name` with your app's package name.  If you don't know your *package name*, you can find it at the 1st line in `MainActivity.java`.
 
 - For `Application.java`, use the following:
 
@@ -55,6 +34,29 @@ public class Application extends FlutterApplication implements PluginRegistry.Pl
 
   @Override
   public void registerWith(PluginRegistry registry) {
+    GeneratedPluginRegistrant.registerWith(registry);
+  }
+}
+```
+
+- For `Application.kt`, use the following:
+
+```java
+package your.app.name;
+
+import io.flutter.app.FlutterApplication;
+import io.flutter.plugin.common.PluginRegistry;
+import io.flutter.plugins.GeneratedPluginRegistrant;
+
+import com.transistorsoft.flutter.backgroundgeolocation.FLTBackgroundGeolocationPlugin;
+
+class Application : FlutterApplication(), PluginRegistry.PluginRegistrantCallback {
+  override fun onCreate() {
+    super.onCreate();
+    FLTBackgroundGeolocationPlugin.setPluginRegistrant(this);
+  }
+
+  override fun registerWith(registry: PluginRegistry) {
     GeneratedPluginRegistrant.registerWith(registry);
   }
 }
