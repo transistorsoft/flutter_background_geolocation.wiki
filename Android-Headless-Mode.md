@@ -17,7 +17,7 @@ Create either `Application.kt` or `Application.java` in the same directory as `M
 - For `Application.java`, use the following:
 
 ```java
-package your.app.name;
+package your.app.name;  // <-- replace this
 
 import io.flutter.app.FlutterApplication;
 import io.flutter.plugin.common.PluginRegistry;
