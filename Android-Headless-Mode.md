@@ -42,7 +42,7 @@ public class Application extends FlutterApplication implements PluginRegistry.Pl
 - For `Application.kt`, use the following:
 
 ```java
-package your.app.name;
+package your.app.name;  // <-- replace this
 
 import io.flutter.app.FlutterApplication;
 import io.flutter.plugin.common.PluginRegistry;
