@@ -79,6 +79,7 @@ Open your **`main.dart`** file.  Create a global function to receive headless ev
 
 ```dart
 import 'package:flutter_background_geolocation/flutter_background_geolocation.dart' as bg;
+
 void headlessTask(bg.HeadlessEvent headlessEvent) async {
   print('[BackgroundGeolocation HeadlessTask]: $headlessEvent');
   // Implement a 'case' for only those events you're interested in.
