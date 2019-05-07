@@ -1,6 +1,8 @@
 The BackgroundGeolocation SDK provides an Android *Headless Mechanism*, enabled with `Config.enableHeadless: true`.  Doing so allows you to provide your own `dart` callback to receive events after your app has been terminated.
 
+------------------------------------------------------------------------
 ℹ️ iOS has no concept of "Headless".  When an iOS app is launched in the background, due to a geofence event for example, the entire app is launched in the background, just as if launched from the home-screen icon.
+------------------------------------------------------------------------
 
 If you intend to use the SDK's Android *Headless* mechanism, you must perform the following additional setup:
 
