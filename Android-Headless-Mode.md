@@ -142,7 +142,7 @@ void main() {
 }
 ```
 
-### :warning:
+### :warning: Warning:
 - You **cannot** register more than **one** headless-task.
 - You **cannot** reference your UI within your headless-task.  There is no UI.
 - Do **not** register an inline `function` to `registerHeadlessTask` -- the Flutter framework will **fail** to reference it:
