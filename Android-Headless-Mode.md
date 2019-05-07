@@ -142,6 +142,23 @@ void main() {
 }
 ```
 
+### :warning:
+- You **cannot** register more than **one** headless-task.
+- You **cannot** reference your UI within your headless-task.  There is no UI.
+- Do **not** register an inline `function` to `registerHeadlessTask` -- the Flutter framework will **fail** to reference it:
+
+```dart
+// NO!  This will not work.
+BackgroundGeolocation.registerHeadlessTask((HeadlessEvent event) {
+  print('$event');
+});
+
+// YES!
+void myHeadlessTask(HeadlessEvent headlessEvent) async {
+  print('$event');
+}
+```
+
 ## Step 3:  `enableHeadless: true`
 
 In your Application component, where you execute `BackgroundGeolocation.ready`, add the option `enableHeadless: true`:
