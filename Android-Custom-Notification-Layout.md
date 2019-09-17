@@ -28,15 +28,15 @@ When BackgroundGeolocation renders your custom notification layout, it will be q
 | `notificationSmallIcon`       | `notification.smallIcon`                |
 | `notificationLargeIcon`       | `notification.largeIcon`                |
 
-```typescript
-BackgroundGeolocation.ready({
-  notification: {
+```dart
+bg.BackgroundGeolocation.ready(bg.Config(
+  notification: bg.Notification(
     layout: "my_notification_layout",  // <-- custom layout xml file
     title: "The Notification Title", 
     text: "The Notification Text",     
     smallIcon: "mipmap/my_small_icon", // <-- defaults to app icon
     largeIcon: "mipmap/my_large_icon"
-});
+));
 ```
 
 #### Custom `<TextView />` Elements
@@ -54,13 +54,13 @@ You can declare your own custom `<TextView />` elements and render data into the
 You can provide data to your custom elements using the `notification.strings` configuration parameter:
 
 ```typescript
-BackgroundGeolocation.ready({
-  notification: {
+bg.BackgroundGeolocation.ready(bg.Config(
+  notification: bg.Notification(
     strings: {
       myCustomElement: "My Custom Element Text"
     }
   }
-});
+));
 ```
 
 #### Custom `<Button />` Elements:
@@ -77,26 +77,30 @@ You can declare your own custom `<Button />` elements and register click-listene
 
 Register listeners for your button using `notification.actions`:
 
-```typescript
-BackgroundGeolocation.ready({
-  notification: {
+```dart
+bg.BackgroundGeolocation.ready(bg.Config(
+  notification: bg.Notification(
     actions: [  // <-- register button listeners
       'notificationButtonFoo',
       'notificationButtonBar'
     ]
   }
-});
+));
 
 // Listen to custom button clicks:
-BackgroundGeolocation.onNotificationAction((buttonId) => {
-  console.log('[onNotificationAction] - ', buttonId);
+BackgroundGeolocation.onNotificationAction((buttonId) {
+  // Listen to custom notification button clicks (notification.actions)
+  print('[onNotificationAction] - $buttonId');
   switch(buttonId) {
     case 'notificationButtonFoo':
+      // Handle button click on [Foo]
       break;
     case 'notificationButtonBar':
+      // Handle button click on [Bar]
       break;
   }
 });
+
 ```
 
 #### Sample Layout
@@ -134,14 +138,12 @@ As a starting-point for your custom layout, copy the following content into your
             android:layout_height="match_parent"
             android:paddingLeft="10dp"
             android:text="applicationName"
-            android:textAppearance="@style/TextAppearance.Compat.Notification.Title"
             android:textColor="#888888"
             android:textSize="12sp" />
     </LinearLayout>
 
     <TextView
         android:id="@+id/notificationTitle"
-        style="@style/TextAppearance.Compat.Notification.Title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="notificationTitle"
@@ -149,7 +151,6 @@ As a starting-point for your custom layout, copy the following content into your
 
     <TextView
         android:id="@+id/notificationText"
-        style="@style/TextAppearance.Compat.Notification.Line2"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="notificationText"
@@ -164,14 +165,14 @@ As a starting-point for your custom layout, copy the following content into your
 
         <Button
             android:id="@+id/notificationButtonFoo"
-            style="@style/Widget.AppCompat.Button.Small"
+
             android:layout_width="60dp"
             android:layout_height="40dp"
             android:text="FooA" />
 
         <Button
             android:id="@+id/notificationButtonBar"
-            style="@style/Widget.AppCompat.Button.Small"
+
             android:layout_width="60dp"
             android:layout_height="40dp"
             android:text="Bar" />
@@ -182,9 +183,9 @@ As a starting-point for your custom layout, copy the following content into your
 
 ### Step 3 &mdash; Using your custom layout:
 
-```typescript
-BackgroundGeolocation.ready({
-  notification: {
+```dart
+bg.BackgroundGeolocation.ready(bg.Config(
+  notification: bg.Notification(
     title: 'The title',
     text: 'The text',
     layout: 'notification_layout',
@@ -196,11 +197,12 @@ BackgroundGeolocation.ready({
       'myCustomTextBox1': 'custom TextBox element'
     }
   }
-});
+));
 
 // Listen to custom notification button clicks (notification.actions)
-BackgroundGeolocation.onNotificationAction((buttonId) => {
-  console.log('[onNotificationAction] - ', buttonId);
+bg.BackgroundGeolocation.onNotificationAction((buttonId) {
+  // Listen to custom notification button clicks (notification.actions)
+  print('[onNotificationAction] - $buttonId');
   switch(buttonId) {
     case 'notificationButtonFoo':
       // Handle button click on [Foo]
