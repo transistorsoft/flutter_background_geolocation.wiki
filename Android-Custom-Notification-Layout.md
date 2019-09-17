@@ -89,7 +89,7 @@ bg.BackgroundGeolocation.ready(bg.Config(
 ));
 
 // Listen to custom button clicks:
-BackgroundGeolocation.onNotificationAction((buttonId) {
+bg.BackgroundGeolocation.onNotificationAction((buttonId) {
   // Listen to custom notification button clicks (notification.actions)
   print('[onNotificationAction] - $buttonId');
   switch(buttonId) {
