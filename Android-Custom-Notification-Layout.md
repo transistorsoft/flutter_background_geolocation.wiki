@@ -36,6 +36,7 @@ bg.BackgroundGeolocation.ready(bg.Config(
     text: "The Notification Text",     
     smallIcon: "mipmap/my_small_icon", // <-- defaults to app icon
     largeIcon: "mipmap/my_large_icon"
+  )
 ));
 ```
 
@@ -59,7 +60,7 @@ bg.BackgroundGeolocation.ready(bg.Config(
     strings: {
       myCustomElement: "My Custom Element Text"
     }
-  }
+  )
 ));
 ```
 
@@ -84,7 +85,7 @@ bg.BackgroundGeolocation.ready(bg.Config(
       'notificationButtonFoo',
       'notificationButtonBar'
     ]
-  }
+  )
 ));
 
 // Listen to custom button clicks:
@@ -165,14 +166,12 @@ As a starting-point for your custom layout, copy the following content into your
 
         <Button
             android:id="@+id/notificationButtonFoo"
-
             android:layout_width="60dp"
             android:layout_height="40dp"
             android:text="FooA" />
 
         <Button
             android:id="@+id/notificationButtonBar"
-
             android:layout_width="60dp"
             android:layout_height="40dp"
             android:text="Bar" />
@@ -196,7 +195,7 @@ bg.BackgroundGeolocation.ready(bg.Config(
     strings: {
       'myCustomTextBox1': 'custom TextBox element'
     }
-  }
+  )
 ));
 
 // Listen to custom notification button clicks (notification.actions)
