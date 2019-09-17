@@ -57,8 +57,8 @@ You can provide data to your custom elements using the `notification.strings` co
 ```typescript
 bg.BackgroundGeolocation.ready(bg.Config(
   notification: bg.Notification(
-    "strings": {
-      myCustomElement: "My Custom Element Text"
+    strings: {
+      'myCustomElement': 'My Custom Element Text'
     }
   )
 ));
@@ -81,7 +81,7 @@ Register listeners for your button using `notification.actions`:
 ```dart
 bg.BackgroundGeolocation.ready(bg.Config(
   notification: bg.Notification(
-    'actions': [  // <-- register button listeners
+    actions: [  // <-- register button listeners
       'notificationButtonFoo',
       'notificationButtonBar'
     ]
