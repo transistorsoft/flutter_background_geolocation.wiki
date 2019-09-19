@@ -14,7 +14,7 @@ dependencies {
 }
 ```
 
-### Step 1 &mdash; Create a custom layout file:
+### Step 2 &mdash; Create a custom layout file:
 
 Open your application in Android Studio.  Select *File->New->XML->Layout XML file*:
 
@@ -24,7 +24,7 @@ Enter any *layout name*.  Your file will be created in the folder `app/res/layou
 
 ![](https://dl.dropbox.com/s/wap8mf2g2kqnecx/android-create-custom-layout-step2.png?dl=1)
 
-### Step 2 &mdash; Edit your layout:
+### Step 3 &mdash; Edit your layout:
 
 Even if you have no experience with Android Layouts, it doesn't take much to figure out the basics.  You'll mostly be adding `<TextView />`, `<ImageView />` and `<Button />` elements.  The key thing to be aware of is the `android:id` of these elements and how these are referenced from `BackgroundGeolocation.notification` configuration:  your `android:id` **must** be prefixed with the word `notification` (eg: `notificationText`).  There is one exception: `applicationName`, which the plugin will automatically render your Android application name.
 
