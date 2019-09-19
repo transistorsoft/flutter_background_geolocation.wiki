@@ -2,6 +2,18 @@ The BackgroundGeolocation Android SDK runs as a foreground-service, which requir
 
 ![](https://dl.dropbox.com/s/whcb6q1gxxdk9t1/android-foreground-notification-transistor.png?dl=1)
 
+### Step 1 &mdash; Add `appcompat` to Gradle dependencies:
+📂 `app/build.gradle`:
+```diff
+dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+    testImplementation 'junit:junit:4.12'
+    androidTestImplementation 'androidx.test:runner:1.1.1'                   // or higher
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.1.1'   // or higher
++   implementation "androidx.appcompat:appcompat:${rootProject.ext.appCompatVersion}"
+}
+```
+
 ### Step 1 &mdash; Create a custom layout file:
 
 Open your application in Android Studio.  Select *File->New->XML->Layout XML file*:
@@ -139,12 +151,14 @@ As a starting-point for your custom layout, copy the following content into your
             android:layout_height="match_parent"
             android:paddingLeft="10dp"
             android:text="applicationName"
+            android:textAppearance="@style/TextAppearance.Compat.Notification.Title"
             android:textColor="#888888"
             android:textSize="12sp" />
     </LinearLayout>
 
     <TextView
         android:id="@+id/notificationTitle"
+        style="@style/TextAppearance.Compat.Notification.Title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="notificationTitle"
@@ -152,6 +166,7 @@ As a starting-point for your custom layout, copy the following content into your
 
     <TextView
         android:id="@+id/notificationText"
+        style="@style/TextAppearance.Compat.Notification.Line2"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="notificationText"
@@ -166,12 +181,14 @@ As a starting-point for your custom layout, copy the following content into your
 
         <Button
             android:id="@+id/notificationButtonFoo"
+            style="@style/Widget.AppCompat.Button.Small"
             android:layout_width="60dp"
             android:layout_height="40dp"
             android:text="FooA" />
 
         <Button
             android:id="@+id/notificationButtonBar"
+            style="@style/Widget.AppCompat.Button.Small"
             android:layout_width="60dp"
             android:layout_height="40dp"
             android:text="Bar" />
