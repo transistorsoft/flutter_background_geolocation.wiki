@@ -1,6 +1,6 @@
 # Logging
 
-The BackgroundGeolocation plugin has a verbose and configurable logging system.
+The BackgroundGeolocation SDK includes a verbose and configurable [Logging API](https://pub.dev/documentation/flutter_background_geolocation/latest/flt_background_geolocation/Logger-class.html)
 ```
 <+37.33517518,-122.03255055> +/- 5.00m (speed 2.41 mps / course 184.57) @ 11/14/16, 9:04:59 AM GMT-05:00
 ╔═══════════════════════════════════════════════════════════
@@ -27,7 +27,7 @@ The BackgroundGeolocation plugin has a verbose and configurable logging system.
 ```
 
 ## `logLevel`
-Use the config [`logLevel`](../tree/master/docs/#param-integer-loglevel-5) to adjust the verbosity of the logging, from `0: NONE` to `5: VERBOSE`.  The default is `LOG_LEVEL_VERBOSE`.  **WARNING:** Do not publish an app with `LOG_LEVEL_VERBOSE`.
+Use the config [`Config.logLevel`](https://pub.dev/documentation/flutter_background_geolocation/latest/flt_background_geolocation/Config/logLevel.html) to adjust the verbosity of the logging, from `0: NONE` to `5: VERBOSE`.  The default is `LOG_LEVEL_VERBOSE`.  **WARNING:** Do not publish an app with `LOG_LEVEL_VERBOSE`.
 
 | logLevel | Label |
 |---|---|
@@ -39,26 +39,28 @@ Use the config [`logLevel`](../tree/master/docs/#param-integer-loglevel-5) to ad
 |`5`|`LOG_LEVEL_VERBOSE`|
 
 ```dart
-bg.BackgroundGeolocation.setConfig(bg.Config(
-  logLevel: bg.Config.LOG_LEVEL_VERBOSE
+bg.BackgroundGeolocation.ready(bg.Config(
+  logLevel: bg.Config.LOG_LEVEL_VERBOSE,
+  debug: true  // <-- for debug sounds/notifications
 )).then((bg.State state) {
-  print("Changed logLevel success");
+  print("[ready] success $state");
 });
 ```
 
-## `logMaxDays`
-By default, the plugin stores **three days** worth of logs to its database.  You may configure [`logMaxDays`](../tree/master/docs/#param-integer-logmaxdays-3)) to store any number of days you wish.
+## `Config.logMaxDays`
+By default, the plugin stores **three days** worth of logs to its database.  You may configure [`logMaxDays`](https://pub.dev/documentation/flutter_background_geolocation/latest/flt_background_geolocation/Config/logMaxDays.html)) to store any number of days you wish.
 
 
 ## Fetching the logs
-Use the method [`getLog`](../tree/master/docs/#getlogcallbackfn) to retrieve the current contents of the log from the database as a single `String`.  **Warning:** The log can be very large, several megabytes.
+Use the method [`Logger.getLog`](https://pub.dev/documentation/flutter_background_geolocation/latest/flt_background_geolocation/Logger/getLog.html) to retrieve the current contents of the log from the database as a single `String`.  **Warning:** The log can be very large, several megabytes.
+
 ```dart
 bg.BackgroundGeolocation.getLog().then((String log) {
   print(log);
 });
 ```
 
-You may also use the method [`emailLog`]().  This will fetch the current log and send it using the device's default mail client, appending the log as an email-attachment.
+You may also use the method [`Logger.emailLog`](https://pub.dev/documentation/flutter_background_geolocation/latest/flt_background_geolocation/Logger/emailLog.html).  This will fetch the current log and send it using the device's default mail client, appending the log as an email-attachment.
 
 ## iOS
 
@@ -69,10 +71,10 @@ When testing at your work-station, you can observe the plugin logs in XCode:
 
 #### ADB Logcat
 
-When testing the plugin at your work-station, you should always observe the Android logs via [`adb logcat`](https://developer.android.com/studio/command-line/logcat.html).  You can filter the log to receive only messages from the plugin by using the **TAG** `TSLocationManager` (Transistor Location Manager).
+When testing the plugin at your work-station, you should always observe the Android logs via [`adb logcat`](https://developer.android.com/studio/command-line/logcat.html).  You can filter the log to receive only messages from the plugin by using the **TAG** `TSLocationManager:V` (`V` for verbose).  It's also helpful to use the `flutter:V` tag to capture `print` messages from your application code:
 
 ```
-$ adb logcat -s TSLocationManager
+$ adb logcat *:S TSLocationManager:V flutter:V
 
 08:52:06.678 TSLocationManager: ╔═════════════════════════════════════════════
 08:52:06.678 TSLocationManager: ║ BackgroundGeolocation Service started
@@ -137,7 +139,7 @@ iOS location can be simulated in the iOS Simulator.  In the **Simulator->Debug**
 
 ### Testing Geofences in iOS Simulator
 
-If you wish to do geofence testing in the iOS Simulator, The **SampleApp** contains [a handy JSON file](https://github.com/transistorsoft/cordova-background-geolocation-SampleApp/blob/master/www/data/city_drive.json) of the the **City Drive** route which you can use to populate the plugin with geofences.  The [SampleApp](https://github.com/transistorsoft/cordova-background-geolocation-SampleApp) has a debug screen which uses this JSON data to **Clear** & **Load** these geofences:
+If you wish to do geofence testing in the iOS Simulator, The **SampleApp** contains [a handy JSON file](https://github.com/transistorsoft/flutter_background_geolocation/blob/master/example/lib/advanced/util/test.dart#L156-L182) of the the **City Drive** route which you can use to populate the plugin with geofences.  The [SampleApp](https://github.com/transistorsoft/flutter_background_geolocation/tree/master/example) has a debug screen which uses this JSON data to **Clear** & **Load** these geofences:
 
 ![](https://dl.dropboxusercontent.com/s/qiizpapbeiwv9xu/debugging-geofence-test-data.png?dl=1)
 
