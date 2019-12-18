@@ -6,10 +6,10 @@ The BackgroundGeolocation SDK provides an Android *Headless Mechanism*, enabled 
 
 ------------------------------------------------------------------------
 
-## `Flutter >= 1.12`
+### `Flutter >= 1.12`
 - If you've upgraded your Flutter SDK to `1.12` (or higher) **AND** [Upgraded Your Android Project](https://github.com/flutter/flutter/wiki/Upgrading-pre-1.12-Android-projects), there are no additional steps required -- everything is now automatic.
 
-## `Flutter < 1.12`
+### `Flutter < 1.12`
 
 If you intend to use the SDK's Android *Headless* mechanism, you must perform the following additional setup:
 
