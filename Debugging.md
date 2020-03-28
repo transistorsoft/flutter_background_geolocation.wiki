@@ -65,7 +65,7 @@ You may also use the method [`Logger.emailLog`](https://pub.dev/documentation/fl
 ## iOS
 
 When testing at your work-station, you can observe the plugin logs in XCode:
-![](https://dl.dropboxusercontent.com/u/2319755/background-geolocation/images/Wiki/debuggin-xcode-log.png)
+![](https://dl.dropbox.com/s/rg1vinbwrkys369/debuggin-xcode-log.png?dl=1)
 
 ## Android
 
