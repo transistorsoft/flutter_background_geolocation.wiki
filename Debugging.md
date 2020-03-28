@@ -135,7 +135,7 @@ $ adb logcat *:S TSLocationManager:V flutter:V
 ## iOS
 
 iOS location can be simulated in the iOS Simulator.  In the **Simulator->Debug** menu:
-![](https://dl.dropboxusercontent.com/s/55j5lobndionlui/debugging-select-mock-location-app.png?dl=1)
+![](https://dl.dropbox.com/s/v9wc2l4o7e3snkp/debugging-ios-simulate-location.png?dl=1)
 
 ### Testing Geofences in iOS Simulator
 
