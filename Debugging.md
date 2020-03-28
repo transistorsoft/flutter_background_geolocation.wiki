@@ -149,7 +149,7 @@ If you wish to do geofence testing in the iOS Simulator, The **SampleApp** conta
 When deploying to the device, you can simulate location by installing the app [Lockito](https://play.google.com/store/apps/details?id=fr.dvilleneuve.lockito&hl=en) from Google Play Store.  You must enable Lockito in **Settings**:
 
 **`Settings->Developer Options->Select Mock Location App`**.
-![](https://dl.dropboxusercontent.com/u/2319755/background-geolocation/images/Wiki/debugging-select-mock-location-app.png)
+![](https://dl.dropbox.com/s/55j5lobndionlui/debugging-select-mock-location-app.png?dl=1)
 
 **NOTE:** Once you configure a route in **Lockito**, you'll have to **manually engage** tracking in the plugin to trigger a state-change from **Stationary -> Moving** either by *SHAKING* the device to simulate motion or manually by executing the `bgGeo.changePace(true)`.
 
