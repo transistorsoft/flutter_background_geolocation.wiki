@@ -6,15 +6,17 @@ The BackgroundGeolocation SDK provides an Android *Headless Mechanism*, enabled 
 
 ------------------------------------------------------------------------
 
+## Step 1:  Which Flutter SDK?
+
 ### `Flutter >= 1.12`
 - If you've upgraded your Flutter SDK to `1.12` (or higher) **AND** [Upgraded Your Android Project](https://github.com/flutter/flutter/wiki/Upgrading-pre-1.12-Android-projects), there are no additional steps required &mdash; everything is now automatic.  
-- [Skip to Step 2](#step-2--registerheadlesstask)
+- **[Skip to Step 2](#step-3--registerheadlesstask)**
 
 ### `Flutter < 1.12`
 
 If you intend to use the SDK's Android *Headless* mechanism, you must perform the following additional setup:
 
-## Step 1:  Create a custom Android Application class.
+## Step 2:  Create a custom Android Application class.
 
 Create either `Application.kt` or `Application.java` in the same directory as `MainActivity`.
 
@@ -75,7 +77,7 @@ Now edit `AndroidManifest.xml` and provide a reference to your custom `Applicati
         ...
 ```
 
-## Step 2:  `registerHeadlessTask`
+## Step 3:  `registerHeadlessTask`
 
 Open your **`main.dart`** file.  Create a global function to receive headless events:
 
