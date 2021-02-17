@@ -6,78 +6,7 @@ The BackgroundGeolocation SDK provides an Android *Headless Mechanism*, enabled 
 
 ------------------------------------------------------------------------
 
-## Step 1:  Which Flutter SDK?
-
-### `Flutter >= 1.12`
-- If you've upgraded your Flutter SDK to `1.12` (or higher) **AND** [Upgraded Your Android Project](https://github.com/flutter/flutter/wiki/Upgrading-pre-1.12-Android-projects), there are no additional steps required &mdash; everything is now automatic.  
-- **[Skip to Step 3](#step-3--registerheadlesstask)**
-
-### `Flutter < 1.12`
-
-If you intend to use the SDK's Android *Headless* mechanism, you must perform the following additional setup:
-
-## Step 2:  Create a custom Android Application class.
-
-Create either `Application.kt` or `Application.java` in the same directory as `MainActivity`.
-
-:warning: Replace `package your.app.name` with your app's package name.  If you don't know your *package name*, you can find it at the 1st line in `MainActivity.java`.
-
-- For `Application.java`, use the following:
-
-```java
-package your.app.name;  // <-- replace this
-
-import io.flutter.app.FlutterApplication;
-import io.flutter.plugin.common.PluginRegistry;
-import io.flutter.plugins.GeneratedPluginRegistrant;
-
-import com.transistorsoft.flutter.backgroundgeolocation.FLTBackgroundGeolocationPlugin;
-
-public class Application extends FlutterApplication implements PluginRegistry.PluginRegistrantCallback {
-  @Override
-  public void onCreate() {
-    super.onCreate();
-    FLTBackgroundGeolocationPlugin.setPluginRegistrant(this);
-  }
-
-  @Override
-  public void registerWith(PluginRegistry registry) {
-    GeneratedPluginRegistrant.registerWith(registry);
-  }
-}
-```
-
-- For `Application.kt`, use the following:
-
-```java
-package your.app.name;  // <-- replace this
-
-import io.flutter.app.FlutterApplication;
-import io.flutter.plugin.common.PluginRegistry;
-import io.flutter.plugins.GeneratedPluginRegistrant;
-
-import com.transistorsoft.flutter.backgroundgeolocation.FLTBackgroundGeolocationPlugin;
-
-class Application : FlutterApplication(), PluginRegistry.PluginRegistrantCallback {
-  override fun onCreate() {
-    super.onCreate();
-    FLTBackgroundGeolocationPlugin.setPluginRegistrant(this);
-  }
-
-  override fun registerWith(registry: PluginRegistry) {
-    GeneratedPluginRegistrant.registerWith(registry);
-  }
-}
-```
-
-Now edit `AndroidManifest.xml` and provide a reference to your custom `Application` class:
-```xml
-    <application
-        android:name=".Application"
-        ...
-```
-
-## Step 3:  `registerHeadlessTask`
+## Step 1:  `registerHeadlessTask`
 
 Open your **`main.dart`** file.  Create a global function to receive headless events:
 
@@ -170,7 +99,7 @@ void myHeadlessTask(HeadlessEvent headlessEvent) async {
 ```
 ----------------------------------------------------------------------------------
 
-## Step 3:  `enableHeadless: true`
+## Step 2:  `enableHeadless: true`
 
 In your Application component, where you execute `BackgroundGeolocation.ready`, add the option `enableHeadless: true`:
 
