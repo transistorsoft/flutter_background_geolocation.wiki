@@ -17,3 +17,4 @@ When an error occurs in a `failureFn` or `error` event, you will be provided an 
 | 15| Deferred Canceled |
 | 100| Failed to fetch a location of desired `minimumAccuracy` |
 | 408 | Location timeout |
+| 409 | Location request cancelled |
