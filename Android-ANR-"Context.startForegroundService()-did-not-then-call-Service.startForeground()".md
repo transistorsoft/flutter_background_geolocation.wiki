@@ -57,7 +57,7 @@ If your app does not already contain an `Application` override, open your `andro
 <img width="935" alt="Screenshot 2023-04-17 at 11 17 01 AM" src="https://user-images.githubusercontent.com/14999/232536497-60747d14-fa6a-456d-a625-a708c24f915a.png">
 
 - Name the class __`MainApplication`__ and press `[ENTER]`.
-- Open your __`AndroidManifest`__ file and change the attribute __`android:name`__ to reference your custom __`MainApplication` class.
+- Open your __`AndroidManifest`__ file and change the attribute __`android:name`__ to reference your custom __`MainApplication`__ class.
 
 ```xml
 <application
