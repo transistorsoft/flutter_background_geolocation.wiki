@@ -101,7 +101,7 @@ Your app is now configured to log `StrictMode` violations.
 
 ## Observing `StrictMode` violations.
 
-In a terminal window, observe `adb logcat using the filter `*:S StrictMode:V`:
+In a terminal window, observe __`adb logcat`__ using the filter __`*:S StrictMode:V`__:
 
 ```
 $ adb logcat *:S StrictMode:V
