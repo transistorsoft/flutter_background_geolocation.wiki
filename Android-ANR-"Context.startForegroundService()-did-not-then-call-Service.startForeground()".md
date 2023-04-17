@@ -5,7 +5,7 @@ Fatal Exception: android.app.RemoteServiceException
 Context.startForegroundService() did not then call Service.startForeground()
 ```
 
-When an Android foreground-service is launched, the OS provides *exactly* **5 seconds* for an app to promote a `Service` to the foreground by calling `.startForeground()`.  From the [Android API docs](https://developer.android.com/about/versions/oreo/android-8.0-changes#back-all):
+When an Android foreground-service is launched, the OS provides *exactly* **5 seconds** for an app to promote a `Service` to the foreground by calling `.startForeground()`.  From the [Android API docs](https://developer.android.com/about/versions/oreo/android-8.0-changes#back-all):
 
 <img width="957" alt="Screenshot 2023-04-17 at 10 28 24 AM" src="https://user-images.githubusercontent.com/14999/232517078-ef4f3c87-d4c6-4f45-8a5e-aec550945a28.png">
 
