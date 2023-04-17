@@ -1,4 +1,4 @@
-The ANR ("Activity Not Responding") is a [well-known complaint among Android Developers](https://stackoverflow.com/questions/44425584/context-startforegroundservice-did-not-then-call-service-startforeground) who use foreground-services (as this *Background Geolocation* SDK does.
+The ANR ("Activity Not Responding") `Context.startForegroundService() did not then call Service.startForeground()` is a [well-known complaint among Android Developers](https://stackoverflow.com/questions/44425584/context-startforegroundservice-did-not-then-call-service-startforeground) who use foreground-services (as this *Background Geolocation* SDK does.
 
 ```
 Fatal Exception: android.app.RemoteServiceException
