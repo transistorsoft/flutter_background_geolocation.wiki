@@ -43,7 +43,7 @@ Once you implement `StrictMode`, you can observe `$ adb logcat *:S StrictMode:V`
 04-17 10:50:13.612 23684 23684 D StrictMode: 	at io.flutter.plugins.GeneratedPluginRegistrant.registerWith(GeneratedPluginRegistrant.java:29)
 ```
 
-Here we see `StrictMode policy violation; ~duration=58 ms` where the plugin named `io.flutter.plugins.sharedpreferences` consumed `58ms` on the *Main Thread*.  This `58ms` is not very large but eats away at the "*5 seconds* that the OS provides for foreground-services to call `Service.startForeground`.
+Here we see `StrictMode policy violation; ~duration=58 ms` where the plugin named `io.flutter.plugins.sharedpreferences` consumed `58ms` on the *Main Thread*.  This `58ms` is not very large but eats away at the "*5 seconds*" that the OS provides for foreground-services to call `Service.startForeground`.
 
 ## Implementing `StrictMode` in your app:
 
