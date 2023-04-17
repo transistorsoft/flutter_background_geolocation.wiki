@@ -24,23 +24,23 @@ To diagnose where code in your app is consuming too much time on the *Main Threa
 Once you implement `StrictMode`, you can observe `$ adb logcat *:S StrictMode:V` to observe *StrictMode* violations, which look like this:
 
 ```
-04-17 10:50:13.612 23684 23684 D StrictMode: StrictMode policy violation; ~duration=58 ms: android.os.strictmode.DiskReadViolation
-04-17 10:50:13.612 23684 23684 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1658)
-04-17 10:50:13.612 23684 23684 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
-04-17 10:50:13.612 23684 23684 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
-04-17 10:50:13.612 23684 23684 D StrictMode: 	at android.app.ActivityThread$AndroidOs.access(ActivityThread.java:7749)
-04-17 10:50:13.612 23684 23684 D StrictMode: 	at java.io.UnixFileSystem.checkAccess(UnixFileSystem.java:281)
-04-17 10:50:13.612 23684 23684 D StrictMode: 	at java.io.File.exists(File.java:813)
-04-17 10:50:13.612 23684 23684 D StrictMode: 	at android.app.ContextImpl.getDataDir(ContextImpl.java:2962)
-04-17 10:50:13.612 23684 23684 D StrictMode: 	at android.app.ContextImpl.getPreferencesDir(ContextImpl.java:704)
-04-17 10:50:13.612 23684 23684 D StrictMode: 	at android.app.ContextImpl.getSharedPreferencesPath(ContextImpl.java:931)
-04-17 10:50:13.612 23684 23684 D StrictMode: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:553)
-04-17 10:50:13.612 23684 23684 D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:217)
-04-17 10:50:13.612 23684 23684 D StrictMode: 	at io.flutter.plugins.sharedpreferences.MethodCallHandlerImpl.<init>(MethodCallHandlerImpl.java:54)
-04-17 10:50:13.612 23684 23684 D StrictMode: 	at io.flutter.plugins.sharedpreferences.SharedPreferencesPlugin.setupChannel(SharedPreferencesPlugin.java:36)
-04-17 10:50:13.612 23684 23684 D StrictMode: 	at io.flutter.plugins.sharedpreferences.SharedPreferencesPlugin.onAttachedToEngine(SharedPreferencesPlugin.java:26)
-04-17 10:50:13.612 23684 23684 D StrictMode: 	at io.flutter.embedding.engine.FlutterEngineConnectionRegistry.add(FlutterEngineConnectionRegistry.java:144)
-04-17 10:50:13.612 23684 23684 D StrictMode: 	at io.flutter.plugins.GeneratedPluginRegistrant.registerWith(GeneratedPluginRegistrant.java:29)
+D StrictMode: StrictMode policy violation; ~duration=58 ms: android.os.strictmode.DiskReadViolation
+D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1658)
+D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+D StrictMode: 	at android.app.ActivityThread$AndroidOs.access(ActivityThread.java:7749)
+D StrictMode: 	at java.io.UnixFileSystem.checkAccess(UnixFileSystem.java:281)
+D StrictMode: 	at java.io.File.exists(File.java:813)
+D StrictMode: 	at android.app.ContextImpl.getDataDir(ContextImpl.java:2962)
+D StrictMode: 	at android.app.ContextImpl.getPreferencesDir(ContextImpl.java:704)
+D StrictMode: 	at android.app.ContextImpl.getSharedPreferencesPath(ContextImpl.java:931)
+D StrictMode: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:553)
+D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:217)
+D StrictMode: 	at io.flutter.plugins.sharedpreferences.MethodCallHandlerImpl.<init>(MethodCallHandlerImpl.java:54)
+D StrictMode: 	at io.flutter.plugins.sharedpreferences.SharedPreferencesPlugin.setupChannel(SharedPreferencesPlugin.java:36)
+D StrictMode: 	at io.flutter.plugins.sharedpreferences.SharedPreferencesPlugin.onAttachedToEngine(SharedPreferencesPlugin.java:26)
+D StrictMode: 	at io.flutter.embedding.engine.FlutterEngineConnectionRegistry.add(FlutterEngineConnectionRegistry.java:144)
+D StrictMode: 	at io.flutter.plugins.GeneratedPluginRegistrant.registerWith(GeneratedPluginRegistrant.java:29)
 ```
 
 Here we see `StrictMode policy violation; ~duration=58 ms` where the plugin named `io.flutter.plugins.sharedpreferences` consumed `58ms` on the *Main Thread*.  This `58ms` is not very large but eats away at the "*5 seconds*" that the OS provides for foreground-services to call `Service.startForeground`.
