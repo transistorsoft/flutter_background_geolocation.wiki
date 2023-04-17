@@ -13,7 +13,7 @@ The *BackgroundGeolocation* SDK registers listeners, known as `PendingIntent`s, 
 
 Think of an app launching as an airplane taking off at an Airport:  All the tasks that run on the *Main Thread* when your app is launched are like the passengers waiting in line at the security check.  The *Background Geolocation* SDK is one of those passengers and it isn't the first one in line.  If any passenger in front of *Background Geolocation* takes more time than usual during the security scan (eg: forgets coins in his pocket, forgets to take off their watch, doesn't take boots off) more time is consumed.  If five seconds elapses before *Background Geolocation* makes its way through security (Calling `Service.startForeground()`), the OS reports this ANR `Context.startForegroundService() did not then call Service.startForeground()`.
 
-An example of "consuming too much time on the *Main Thread*" is doing stuff like executing a long-running SQL query (SQL queries should be run in a background-thread) or opening files from disk (Android's `SharedPreferences` loads its contents from disk).
+An example of "consuming too much time on the *Main Thread*" is doing stuff like executing a long-running SQL query (SQL queries should be run in a background-thread) or opening files from disk (Android's `SharedPreferences` loads its contents from and *XML* file on disk).
 
 Over the years of developing the *Background Geolocation* SDK, extensive effort has been put into ensuring the SDK performs **all** its long-running tasks in background-threads, in order not to block the *Main Thread*.  Any further reports of this ANR are due to your own code or other plugins used in your app.
 
