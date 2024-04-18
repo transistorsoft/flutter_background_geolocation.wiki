@@ -29,6 +29,17 @@ bg.BackgroundGeolocation.changePace(false).then((bool isMoving) {
 ### `stopTimeout` parameter
 While in the *moving* state, when the motion activity API reports an activity of `still` the plugin will engage its stop-detection system, initiating a timer of `stopTimeout` minutes. If any motion is detected before this timer expires, the plugin will remain in the **moving** state. If the `stopTimeout` timer expires, the plugin will enter the **stationary** state, reducing valuable battery usage.
 
+### Location Authorization:  `WhenInUse` vs `Always`
+
+By default, the plugin requests __`Always`__ location (See API docs __[`Config.locationAuthorizationRequest`](https://pub.dev/documentation/flutter_background_geolocation/latest/flt_background_geolocation/Config/locationAuthorizationRequest.html)__.
+
+While the plugin *can* work with `WhenInUse` authorization, there are **major** consequences to doing so:
+- With `WhenInUse` authorization, apps are **forbidden** from automatically triggering location-tracking while your app is in the background (as described above, the plugin cannot automatically transition from the *"stationary"* to *"moving"* state in the background).
+- With `WhenInUse` authorization, your app must *manually* transition to the *"moving"* state while your app is in the *foreground* by calling `.changePace(true)`, like a "Jogging App" would do, where the user might click a __`[Start Workout]`__ button before putting the phone in their pocket.
+- `Config.stopTimeout` will still apply:  once `stopTimeout` expires, your app will transition to the *stationary* state by turning location-services **off**.
+- Geofencing **requires** `Always` location authorization.  Geofences **cannot** operate with `WhenInUse` authorization.
+
+
 ## iOS
 Background Geolocation monitors the `CMMotionActivtyManager` API. This plugin is optimized for this API and requires the `Motion & Fitness` permission. Disabling this permission will increase battery usage. For more information, see [`CMMotionActivityManager`](https://developer.apple.com/reference/coremotion/cmmotionactivitymanager).
 
