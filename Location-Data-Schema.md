@@ -65,7 +65,9 @@ The location-data schema POSTed to your server takes the following form:
         "is_moving": [Boolean],      // <-- The motion-state when location was recorded (@deprecated; use #event)
         "is_heartbeat: [Boolean],    // <-- If this location was recorded during heartbeat mode.
         "odometer": [Float/meters]
-    }
+    },
+    "param1": "Config.params 1",  // <-- Optional Config.params are appended to the root of the data-structure.
+    "param2": "Config.params 2"
 }
 ```
 
