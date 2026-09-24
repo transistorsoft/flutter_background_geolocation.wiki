@@ -45,7 +45,7 @@ When BackgroundGeolocation renders your custom notification layout, it will be q
 | Layout element `android:id`   | Data-source                                          |
 |-------------------------------|------------------------------------------------------|
 | `applicationName`             | *Application name* from `AndroidManifest`            |
-| `notificationTitle`           | `bg.Notification.title` (defaults to the application name) |
+| `notificationTitle`           | `bg.Notification.title` (defaults to `"Background Geolocation"`; set `title: ''` to show the application name instead) |
 | `notificationText`            | `bg.Notification.text`                               |
 | `notificationSmallIcon`       | `bg.Notification.smallIcon` (defaults to the app icon) |
 | `notificationLargeIcon`       | `bg.Notification.largeIcon`                          |
@@ -134,7 +134,7 @@ bg.BackgroundGeolocation.onNotificationAction((String buttonId) {
 });
 ```
 
-ℹ️ While your app is terminated, `onNotificationAction` isn't running.  With `enableHeadless: true`, button clicks are then delivered to your headless task as `bg.Event.NOTIFICATIONACTION` (see [Android Headless Mode](https://github.com/transistorsoft/flutter_background_geolocation/wiki/Android-Headless-Mode)).  Without it, those clicks are dropped.
+ℹ️ While your app is terminated, `onNotificationAction` isn't running.  With `stopOnTerminate: false` and `enableHeadless: true`, button clicks are then delivered to your headless task as `bg.Event.NOTIFICATIONACTION` (see [Android Headless Mode](https://github.com/transistorsoft/flutter_background_geolocation/wiki/Android-Headless-Mode)).  With the default `stopOnTerminate: true`, terminating your app stops the SDK and removes the notification.  With `enableHeadless: false`, the clicks are dropped.
 
 #### Sample Layout
 
@@ -248,4 +248,4 @@ bg.BackgroundGeolocation.onNotificationAction((String buttonId) {
 });
 ```
 
-⚠️ The SDK loads your layout by name at runtime.  If it can't find the layout, it logs `Could not find custom notification layout '<name>'` and shows the default notification instead.  Keep resource shrinking disabled (`shrinkResources false`), as the [Android setup guide](https://github.com/transistorsoft/flutter_background_geolocation/blob/master/help/INSTALL-ANDROID.md) requires.
+⚠️ The SDK loads your layout by name at runtime.  If it can't find the layout, it shows the default notification instead.  With `logLevel: bg.LogLevel.error` or higher in `bg.LoggerConfig` (the default, `bg.LogLevel.off`, logs nothing), it also logs `Could not find custom notification layout '<name>' in app/src/main/res/layout` to `$ adb logcat -s TSLocationManager`.  Keep resource shrinking disabled (`shrinkResources false`), as the [Android setup guide](https://github.com/transistorsoft/flutter_background_geolocation/blob/master/help/INSTALL-ANDROID.md) requires.
