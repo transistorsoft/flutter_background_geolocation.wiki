@@ -1,28 +1,38 @@
-The BackgroundGeolocation SDK provides an Android *Headless Mechanism*, enabled with `Config.enableHeadless: true`.  Doing so allows you to provide your own `dart` callback to receive events after your app has been terminated.
+The BackgroundGeolocation SDK provides an Android *headless mechanism*, enabled with [`AppConfig.enableHeadless`](https://docs.transistorsoft.com/flutter/AppConfig/#enableheadless).  It lets you provide your own Dart function to receive the SDK's events after your app has been terminated.
+
+When your app is terminated with [`stopOnTerminate: false`](https://docs.transistorsoft.com/flutter/AppConfig/#stoponterminate), the SDK keeps running natively.  With `enableHeadless: true`, the plugin starts a background Flutter engine and delivers each event to your headless task.  Your usual listeners (`onLocation`, `onMotionChange`, etc.) went away with your UI, so they receive nothing until the app is launched again.
+
+No Java or Kotlin is needed: the plugin provides the Android side for you.
 
 ------------------------------------------------------------------------
 
-ℹ️ iOS has no concept of "Headless".  When an iOS app is launched in the background, due to a geofence event for example, the entire app is launched in the background, just as if launched from the home-screen icon.
+ℹ️ iOS has no concept of "headless".  When iOS launches an app in the background (for a geofence event, for example), it launches the entire app, just as if the user had tapped the home-screen icon.
 
 ------------------------------------------------------------------------
 
 ## Step 1:  `registerHeadlessTask`
 
-Open your **`main.dart`** file.  Create a global function to receive headless events:
+Open your **`main.dart`** file.  Create a *top-level* function to receive headless events, and register it with [`registerHeadlessTask`](https://docs.transistorsoft.com/flutter/BackgroundGeolocation/#registerheadlesstask) in `main()`, after `runApp`:
 
-:warning: This step **must** occur within `main.dart`.  Do not attempt to create the headless-task in your Application component.
+⚠️ Do this in `main.dart`, beside `void main()`.  Do not create or register the headless task in one of your widgets.
 
 📂 `main.dart`
 
 ```dart
+import 'package:flutter/material.dart';
 import 'package:flutter_background_geolocation/flutter_background_geolocation.dart' as bg;
 
-// Be sure to annotate your callback for Flutter >= 3.3.0
+// Receives events from BackgroundGeolocation while your app is terminated.
+// The @pragma annotation is required (Flutter >= 3.3.0).
 @pragma('vm:entry-point')
 void headlessTask(bg.HeadlessEvent headlessEvent) async {
   print('[BackgroundGeolocation HeadlessTask]: $headlessEvent');
   // Implement a 'case' for only those events you're interested in.
-  switch(headlessEvent.name) {
+  switch (headlessEvent.name) {
+    case bg.Event.BOOT:
+      bg.State state = headlessEvent.event;
+      print('- State: $state');
+      break;
     case bg.Event.TERMINATE:
       bg.State state = headlessEvent.event;
       print('- State: $state');
@@ -39,6 +49,10 @@ void headlessTask(bg.HeadlessEvent headlessEvent) async {
       bg.Location location = headlessEvent.event;
       print('- Location: $location');
       break;
+    case bg.Event.LOCATIONFILTER:
+      bg.LocationFilterEvent event = headlessEvent.event;
+      print('- LocationFilterEvent: $event');
+      break;
     case bg.Event.GEOFENCE:
       bg.GeofenceEvent geofenceEvent = headlessEvent.event;
       print('- GeofenceEvent: $geofenceEvent');
@@ -53,88 +67,133 @@ void headlessTask(bg.HeadlessEvent headlessEvent) async {
       break;
     case bg.Event.ACTIVITYCHANGE:
       bg.ActivityChangeEvent event = headlessEvent.event;
-      print('ActivityChangeEvent: $event');
+      print('- ActivityChangeEvent: $event');
       break;
     case bg.Event.HTTP:
       bg.HttpEvent response = headlessEvent.event;
-      print('HttpEvent: $response');
+      print('- HttpEvent: $response');
+      break;
+    case bg.Event.PROVIDERCHANGE:
+      bg.ProviderChangeEvent event = headlessEvent.event;
+      print('- ProviderChangeEvent: $event');
       break;
     case bg.Event.POWERSAVECHANGE:
       bool enabled = headlessEvent.event;
-      print('ProviderChangeEvent: $enabled');
+      print('- PowerSaveChange: $enabled');
       break;
     case bg.Event.CONNECTIVITYCHANGE:
       bg.ConnectivityChangeEvent event = headlessEvent.event;
-      print('ConnectivityChangeEvent: $event');
+      print('- ConnectivityChangeEvent: $event');
       break;
     case bg.Event.ENABLEDCHANGE:
       bool enabled = headlessEvent.event;
-      print('EnabledChangeEvent: $enabled');
+      print('- EnabledChange: $enabled');
+      break;
+    case bg.Event.AUTHORIZATION:
+      bg.AuthorizationEvent event = headlessEvent.event;
+      print('- AuthorizationEvent: $event');
+      break;
+    case bg.Event.NOTIFICATIONACTION:
+      String buttonId = headlessEvent.event;
+      print('- NotificationAction: $buttonId');
       break;
   }
 }
 
 void main() {
-  runApp(HelloWorld());
-  // Register your headlessTask:
-  BackgroundGeolocation.registerHeadlessTask(headlessTask);
+  runApp(const MyApp());  // <-- your app's root widget
+
+  // Register your headless task:
+  bg.BackgroundGeolocation.registerHeadlessTask(headlessTask);
 }
 ```
 
+Cast each [`HeadlessEvent.event`](https://docs.transistorsoft.com/flutter/HeadlessEvent/) according to `HeadlessEvent.name`, as the `switch` above does.  It is the same class the matching event listener receives (for example, `onLocation` receives a `bg.Location`).  `boot` and `terminate` have no listener:  they provide a `bg.State`.  Within your headless task, you're free to call the `bg.BackgroundGeolocation` API.
+
 ----------------------------------------------------------------------------------
 
-### :warning: Warning:
-- You **cannot** register more than **one** headless-task.
-- You **cannot** reference your UI within your headless-task.  There is no UI.
-- Do **not** register an inline `function` to `registerHeadlessTask` &mdash; the Flutter framework will **fail** to reference it:
+### ⚠️ Warning:
+- You **cannot** register more than **one** headless task.
+- You **cannot** reference your UI within your headless task.  There is no UI.
+- Annotate your headless task with `@pragma('vm:entry-point')`.  Since Flutter 3.3.0, a function that is looked up from native code, as your headless task is, needs this annotation:  without it, release builds can strip the function.
+- Do **not** register an anonymous function with `registerHeadlessTask`.  The plugin must be able to find your function again from the background engine.  That works for a top-level function, but not for an anonymous one, so `registerHeadlessTask` fails:
 
 ```dart
-// NO!  This will not work.
-BackgroundGeolocation.registerHeadlessTask((HeadlessEvent event) {
-  print('$event');
-});
+void main() {
+  runApp(const MyApp());
 
+  // NO!  This will not work.
+  bg.BackgroundGeolocation.registerHeadlessTask((bg.HeadlessEvent headlessEvent) {
+    print('$headlessEvent');
+  });
+}
+```
+
+```dart
 // YES!
-void myHeadlessTask(HeadlessEvent headlessEvent) async {
-  print('$event');
+@pragma('vm:entry-point')
+void myHeadlessTask(bg.HeadlessEvent headlessEvent) async {
+  print('$headlessEvent');
+}
+
+void main() {
+  runApp(const MyApp());
+
+  bg.BackgroundGeolocation.registerHeadlessTask(myHeadlessTask);
 }
 ```
 ----------------------------------------------------------------------------------
 
 ## Step 2:  `enableHeadless: true`
 
-In your Application component, where you execute `BackgroundGeolocation.ready`, add the option `enableHeadless: true`:
+In your application component, where you call `bg.BackgroundGeolocation.ready`, set `enableHeadless: true` in `bg.AppConfig`.  Headless events only occur after your app is terminated, so also set `stopOnTerminate: false` to keep the SDK running when it is.  `startOnBoot: true` resumes tracking after the device reboots.
 
-:warning: Never attempt to `registerHeadlessTask` here in your Application components &mdash; it will *never* work.
+⚠️ Do not move `registerHeadlessTask` into your application components: call it from `main()` (Step 1), which runs every time your app launches.
 
 ```dart
+import 'package:flutter/material.dart';
 import 'package:flutter_background_geolocation/flutter_background_geolocation.dart' as bg;
 
 class HelloWorldPage extends StatefulWidget {
-  HelloWorldPage({Key key}) : super(key: key);
+  const HelloWorldPage({super.key});
 
   @override
-  _HelloWorldPageState createState() => new _HelloWorldPageState();
+  State<HelloWorldPage> createState() => _HelloWorldPageState();
 }
 
 class _HelloWorldPageState extends State<HelloWorldPage> {
- 
   @override
   void initState() {
-    super.initState();    
+    super.initState();
     _initPlatformState();
   }
 
-  Future<Null> _initPlatformState() async {
-    bg.BackgroundGeolocation.onLocation((Location location) {
+  Future<void> _initPlatformState() async {
+    bg.BackgroundGeolocation.onLocation((bg.Location location) {
       print('[onLocation] $location');
     });
-    
-    bg.BackgroundGeolocation.ready(bg.Config(
-      enableHeadless: true,    
-      stopOnTerminate: false,  
-      startOnBoot: true
+
+    await bg.BackgroundGeolocation.ready(bg.Config(
+      app: bg.AppConfig(
+        enableHeadless: true,
+        stopOnTerminate: false,
+        startOnBoot: true,
+      ),
     ));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(body: Center(child: Text('Hello World')));
   }
 }
 ```
+
+----------------------------------------------------------------------------------
+
+## Testing
+
+1. Run your app on an Android device, and start tracking with `bg.BackgroundGeolocation.start()`.
+2. Watch the log:  `adb logcat -s TSLocationManager flutter`
+3. Terminate your app by swiping it away from the recent-apps list.  (Don't use *Force stop* from the app's settings: Android then stops the SDK too.)
+4. For each event, the plugin logs `💀 [HeadlessTask <event>]` with the tag `TSLocationManager`, and your headless task's `print` output appears with the tag `flutter`.  Shortly after Android destroys your app's activity, the SDK sends a `terminate` event.  Move the device, or simulate a location, to see more.

@@ -1,110 +1,129 @@
-The BackgroundGeolocation Android SDK runs as a foreground-service, which requires a persistent notification.  If the default notification doesn't suit your needs (eg: you want to add custom buttons), you can design your own notification layout:
+Android requires a persistent notification whenever the BackgroundGeolocation SDK runs its foreground service.  If the default notification doesn't suit your needs (for example, you want to add your own buttons), you can design your own notification layout:
 
-![](https://dl.dropbox.com/s/whcb6q1gxxdk9t1/android-foreground-notification-transistor.png?dl=1)
+![](https://raw.githubusercontent.com/transistorsoft/assets/master/images/android-foreground-notification-transistor.png)
 
-### Step 1 &mdash; Add `appcompat` to Gradle dependencies:
-📂 `app/build.gradle`:
+The notification is configured with [`bg.Notification`](https://docs.transistorsoft.com/flutter/NotificationConfig/), which lives in `bg.AppConfig`:  `bg.Config(app: bg.AppConfig(notification: bg.Notification(...)))`.
+
+### Step 1 &mdash; Add `appcompat` to your Gradle dependencies
+
+The sample layout below uses the AppCompat button style `Widget.AppCompat.Button.Small`.  The SDK already depends on `androidx.appcompat`, but since your layout refers to it directly, declare it in your app too.  Your Flutter app contains **one** of the following files (if it has no `dependencies { }` block, add one at the end of the file):
+
+📂 `android/app/build.gradle`:
 ```diff
 dependencies {
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
-    testImplementation 'junit:junit:4.12'
-    androidTestImplementation 'androidx.test:runner:1.1.1'                   // or higher
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.1.1'   // or higher
-+   implementation "androidx.appcompat:appcompat:${rootProject.ext.appCompatVersion}"
++   implementation "androidx.appcompat:appcompat:1.6.1"   // or higher
 }
 ```
 
-### Step 2 &mdash; Create a custom layout file:
+📂 `android/app/build.gradle.kts`:
+```diff
+dependencies {
++   implementation("androidx.appcompat:appcompat:1.6.1")   // or higher
+}
+```
 
-Open your application in Android Studio.  Select *File->New->XML->Layout XML file*:
+### Step 2 &mdash; Create a custom layout file
 
-![](https://dl.dropbox.com/s/hjjivthl7lsfoq4/android-create-custom-layout-step1.png?dl=1)
+Open your app's `android` folder in Android Studio.  Select *File->New->XML->Layout XML File*:
 
-Enter any *layout name*.  Your file will be created in the folder `app/res/layouts`:
+![](https://raw.githubusercontent.com/transistorsoft/assets/master/images/android-create-custom-layout-step1.png)
 
-![](https://dl.dropbox.com/s/wap8mf2g2kqnecx/android-create-custom-layout-step2.png?dl=1)
+Enter any *layout name* (this guide uses `my_notification_layout`).  Android Studio creates the file in the folder `android/app/src/main/res/layout`:
 
-### Step 3 &mdash; Edit your layout:
+![](https://raw.githubusercontent.com/transistorsoft/assets/master/images/android-create-custom-layout-step2.png)
 
-Even if you have no experience with Android Layouts, it doesn't take much to figure out the basics.  You'll mostly be adding `<TextView />`, `<ImageView />` and `<Button />` elements.  The key thing to be aware of is the `android:id` of these elements and how these are referenced from `BackgroundGeolocation.notification` configuration:  your `android:id` **must** be prefixed with the word `notification` (eg: `notificationText`).  There is one exception: `applicationName`, which the plugin will automatically render your Android application name.
+You can also create the file yourself:  `android/app/src/main/res/layout/my_notification_layout.xml`.
+
+### Step 3 &mdash; Edit your layout
+
+Even if you have no experience with Android Layouts, it doesn't take much to figure out the basics.  You'll mostly be adding `<TextView />`, `<ImageView />` and `<Button />` elements.  The key thing to be aware of is the `android:id` of these elements:  the SDK finds each element by its `android:id` name.  A few names are special (below).  Your own elements can use any `android:id`:  the `notification` prefix on this guide's button ids is only a naming convention.
 
 #### Layout Special Elements
 
 When BackgroundGeolocation renders your custom notification layout, it will be querying for the following elements addressed by their `android:id`.  When found, their content will be updated from the corresponding "Data-source":
 
-| Layout element `android:id`   | Data-source                             |
-|-------------------------------|-----------------------------------------|
-| `applicationName`             | *Application name* from `AndroidManifest` |
-| `notificationTitle`           | `notification.title`                    |
-| `notificationText`            | `notification.text`                     | 
-| `notificationSmallIcon`       | `notification.smallIcon`                |
-| `notificationLargeIcon`       | `notification.largeIcon`                |
+| Layout element `android:id`   | Data-source                                          |
+|-------------------------------|------------------------------------------------------|
+| `applicationName`             | *Application name* from `AndroidManifest`            |
+| `notificationTitle`           | `bg.Notification.title` (defaults to the application name) |
+| `notificationText`            | `bg.Notification.text`                               |
+| `notificationSmallIcon`       | `bg.Notification.smallIcon` (defaults to the app icon) |
+| `notificationLargeIcon`       | `bg.Notification.largeIcon`                          |
 
 ```dart
 bg.BackgroundGeolocation.ready(bg.Config(
-  notification: bg.Notification(
-    layout: "my_notification_layout",  // <-- custom layout xml file
-    title: "The Notification Title", 
-    text: "The Notification Text",     
-    smallIcon: "mipmap/my_small_icon", // <-- defaults to app icon
-    largeIcon: "mipmap/my_large_icon"
-  )
+  app: bg.AppConfig(
+    notification: bg.Notification(
+      layout: 'my_notification_layout',  // <-- custom layout xml file
+      title: 'The Notification Title',
+      text: 'The Notification Text',
+      smallIcon: 'mipmap/my_small_icon',  // <-- defaults to app icon
+      largeIcon: 'mipmap/my_large_icon',
+    ),
+  ),
 ));
 ```
 
 #### Custom `<TextView />` Elements
 
-You can declare your own custom `<TextView />` elements and render data into them using the `notification.strings` parameter.
+You can declare your own custom `<TextView />` elements and render data into them using the `strings` parameter.
 
 ```xml
+<!-- android:id "myCustomElement" is the key you use in strings -->
 <TextView
-    android:id="@+id/myCustomElement"  // <-- myCustomElement
+    android:id="@+id/myCustomElement"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:text="notificationTitle" />
+    android:text="myCustomElement" />
 ```
 
-You can provide data to your custom elements using the `notification.strings` configuration parameter:
+Provide data to your custom elements with `strings`, whose keys are the `android:id` of each element:
 
-```typescript
+```dart
 bg.BackgroundGeolocation.ready(bg.Config(
-  notification: bg.Notification(
-    strings: {
-      'myCustomElement': 'My Custom Element Text'
-    }
-  )
+  app: bg.AppConfig(
+    notification: bg.Notification(
+      layout: 'my_notification_layout',
+      strings: {
+        'myCustomElement': 'My Custom Element Text',
+      },
+    ),
+  ),
 ));
 ```
 
 #### Custom `<Button />` Elements:
 
-You can declare your own custom `<Button />` elements and register click-listeners upon them using the `notification.actions` parameter:
+You can declare your own custom `<Button />` elements and register click-listeners upon them using the `actions` parameter:
 ```xml
+<!-- android:id "notificationButtonFoo" is the name you use in actions -->
 <Button
-    android:id="@+id/notificationButtonFoo" // <-- notificationButtonFoo
+    android:id="@+id/notificationButtonFoo"
     style="@style/Widget.AppCompat.Button.Small"
     android:layout_width="60dp"
     android:layout_height="40dp"
     android:text="Foo" />
 ```
 
-Register listeners for your button using `notification.actions`:
+Register listeners for your buttons with `actions`, and receive the clicks with [`onNotificationAction`](https://docs.transistorsoft.com/flutter/BackgroundGeolocation/#onnotificationaction):
 
 ```dart
 bg.BackgroundGeolocation.ready(bg.Config(
-  notification: bg.Notification(
-    actions: [  // <-- register button listeners
-      'notificationButtonFoo',
-      'notificationButtonBar'
-    ]
-  )
+  app: bg.AppConfig(
+    notification: bg.Notification(
+      layout: 'my_notification_layout',
+      actions: [  // <-- register button listeners
+        'notificationButtonFoo',
+        'notificationButtonBar',
+      ],
+    ),
+  ),
 ));
 
 // Listen to custom button clicks:
-bg.BackgroundGeolocation.onNotificationAction((buttonId) {
-  // Listen to custom notification button clicks (notification.actions)
+bg.BackgroundGeolocation.onNotificationAction((String buttonId) {
   print('[onNotificationAction] - $buttonId');
-  switch(buttonId) {
+  switch (buttonId) {
     case 'notificationButtonFoo':
       // Handle button click on [Foo]
       break;
@@ -113,8 +132,9 @@ bg.BackgroundGeolocation.onNotificationAction((buttonId) {
       break;
   }
 });
-
 ```
+
+ℹ️ While your app is terminated, `onNotificationAction` isn't running.  With `enableHeadless: true`, button clicks are then delivered to your headless task as `bg.Event.NOTIFICATIONACTION` (see [Android Headless Mode](https://github.com/transistorsoft/flutter_background_geolocation/wiki/Android-Headless-Mode)).  Without it, those clicks are dropped.
 
 #### Sample Layout
 
@@ -184,7 +204,7 @@ As a starting-point for your custom layout, copy the following content into your
             style="@style/Widget.AppCompat.Button.Small"
             android:layout_width="60dp"
             android:layout_height="40dp"
-            android:text="FooA" />
+            android:text="Foo" />
 
         <Button
             android:id="@+id/notificationButtonBar"
@@ -195,31 +215,29 @@ As a starting-point for your custom layout, copy the following content into your
     </LinearLayout>
 </LinearLayout>
 ```
-![](https://dl.dropbox.com/s/k2l0oaqk86axfgu/android-custom-layout-elements.png?dl=1)
+![](https://raw.githubusercontent.com/transistorsoft/assets/master/images/android-custom-layout-elements.png)
 
-### Step 3 &mdash; Using your custom layout:
+### Step 4 &mdash; Using your custom layout:
 
 ```dart
 bg.BackgroundGeolocation.ready(bg.Config(
-  notification: bg.Notification(
-    title: 'The title',
-    text: 'The text',
-    layout: 'notification_layout',
-    actions: [
-      'notificationButtonFoo',  // <-- register button click-listeners
-      'notificationButtonBar'
-    ],
-    strings: {
-      'myCustomTextBox1': 'custom TextBox element'
-    }
-  )
+  app: bg.AppConfig(
+    notification: bg.Notification(
+      title: 'The title',
+      text: 'The text',
+      layout: 'my_notification_layout',  // <-- the name of your layout file
+      actions: [
+        'notificationButtonFoo',  // <-- register button click-listeners
+        'notificationButtonBar',
+      ],
+    ),
+  ),
 ));
 
-// Listen to custom notification button clicks (notification.actions)
-bg.BackgroundGeolocation.onNotificationAction((buttonId) {
-  // Listen to custom notification button clicks (notification.actions)
+// Listen to custom notification button clicks (notification actions)
+bg.BackgroundGeolocation.onNotificationAction((String buttonId) {
   print('[onNotificationAction] - $buttonId');
-  switch(buttonId) {
+  switch (buttonId) {
     case 'notificationButtonFoo':
       // Handle button click on [Foo]
       break;
@@ -229,3 +247,5 @@ bg.BackgroundGeolocation.onNotificationAction((buttonId) {
   }
 });
 ```
+
+⚠️ The SDK loads your layout by name at runtime.  If it can't find the layout, it logs `Could not find custom notification layout '<name>'` and shows the default notification instead.  Keep resource shrinking disabled (`shrinkResources false`), as the [Android setup guide](https://github.com/transistorsoft/flutter_background_geolocation/blob/master/help/INSTALL-ANDROID.md) requires.
